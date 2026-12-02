@@ -22,9 +22,12 @@ function esc(s) {
   fs.mkdirSync(IMG_DIR, { recursive: true });
 
   // Branded imagery generated from each story title (news.Name).
+  // Embedded as data URIs so the snapshot is ONE self-contained file.
   for (const a of articles) {
     if (!a.image) {
-      fs.writeFileSync(path.join(IMG_DIR, `${a.id}.svg`), generateSVG(a.title, a.category, a.source));
+      const svg = generateSVG(a.title, a.category, a.source);
+      fs.writeFileSync(path.join(IMG_DIR, `${a.id}.svg`), svg);
+      a.image = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
     }
   }
 
