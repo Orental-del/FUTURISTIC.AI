@@ -1,0 +1,28 @@
+{
+  "name": "newsgr-ag",
+  "version": "1.0.0",
+  "description": "NewsGR — a global news aggregator that tracks what happened, where it happened, and every detail. Branded imagery, live geo-map, multi-source RSS aggregation.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "export": "node scripts/export-static.js"
+  },
+  "keywords": [
+    "news",
+    "aggregator",
+    "rss",
+    "geolocation",
+    "newsgr"
+  ],
+  "author": "Orental-del",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "rss-parser": "^3.13.0"
+  }
+}

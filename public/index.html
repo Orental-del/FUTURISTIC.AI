@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewsGR — Every story. Every place. Every detail.</title>
+<meta name="description" content="NewsGR is a global news aggregator that tracks what happened, where it happened, and every detail — with branded imagery and a live geo-map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d91'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">N</div>
+    <div>
+      <h1>News<span class="gr">GR</span></h1>
+      <p>Every story. Every place. Every detail.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="live-dot" title="Live"><span></span>LIVE</div>
+    <div class="clock" id="clock">—</div>
+    <button class="btn" id="refreshBtn" title="Refresh now">⟳ Refresh</button>
+  </div>
+</header>
+
+<section class="statsbar" id="statsbar">
+  <div class="stat"><strong id="statTotal">—</strong><span>stories tracked</span></div>
+  <div class="stat"><strong id="statPlaces">—</strong><span>places on the map</span></div>
+  <div class="stat"><strong id="statCountries">—</strong><span>countries</span></div>
+  <div class="stat"><strong id="statSources">—</strong><span>news sources</span></div>
+  <div class="stat"><strong id="statUpdated">—</strong><span>last update</span></div>
+</section>
+
+<nav class="toolbar">
+  <div class="chips" id="categoryChips"></div>
+  <div class="filters">
+    <input type="search" id="searchInput" placeholder="Search stories, places, sources…" autocomplete="off">
+    <select id="countrySelect" title="Filter by country">
+      <option value="all">All countries</option>
+    </select>
+  </div>
+</nav>
+
+<main class="layout">
+  <section class="feed" id="feed" aria-live="polite"></section>
+
+  <aside class="map-panel">
+    <div class="map-head">
+      <h2>📍 Where it happened</h2>
+      <span id="mapCount"></span>
+    </div>
+    <div id="map"></div>
+    <div id="mapFallback" class="map-fallback" hidden></div>
+    <div class="places-list" id="placesList"></div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p><strong>NewsGR</strong> — a global news aggregator. Stories are geo-tagged automatically; imagery is branded by NewsGR from each story's title. Data: live RSS feeds + NewsGR wire desk.</p>
+</footer>
+
+<!-- Full-detail modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <article class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div id="modalContent"></div>
+  </article>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
